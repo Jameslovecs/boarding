@@ -44,7 +44,7 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. No `.env` file is needed. The offline service worker is enabled in production builds, not the development server.
+Open the local URL printed by Vite. No `.env` file is needed. The checked-in `.npmrc` skips unused native CUDA binaries on Linux; inference runs in the browser. The offline service worker is enabled in production builds, not the development server.
 
 To test the complete PWA locally:
 

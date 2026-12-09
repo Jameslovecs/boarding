@@ -42,7 +42,7 @@ Storage failures are surfaced. JSON imports validate shape, language codes, fiel
 
 ## Updates
 
-Each production build hashes shell contents, emits a new service worker, and precaches a complete shell atomically. Activation removes only older Boarding shell caches and claims clients. Navigation tries the current online document with a 3.5-second timeout, then falls back to the complete cached shell. This avoids serving an old version indefinitely while keeping offline reload reliable. Model and user data caches survive app updates. If browser storage is evicted, the app reports the missing pack rather than treating a localStorage marker as proof.
+Each production build hashes shell contents, emits a new service worker, and precaches a complete shell atomically. Activation removes only older Boarding shell caches and claims clients. Navigation tries the current online document with a 3.5-second timeout, then falls back to the complete cached shell. This avoids serving an old version indefinitely while keeping offline reload reliable. Cached navigation responses are reconstructed to remove redirect metadata, because some static hosts redirect index.html to the root URL. Model and user data caches survive app updates. If browser storage is evicted, the app reports the missing pack rather than treating a localStorage marker as proof.
 
 ## Source organization
 

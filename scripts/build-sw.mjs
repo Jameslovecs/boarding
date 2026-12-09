@@ -39,7 +39,9 @@ self.addEventListener('fetch', event => {
         if (response.ok) return response;
       } catch {}
       const cached = await (await caches.open(SHELL)).match('/index.html');
-      return cached || new Response('Boarding is not saved offline yet. Reconnect and open the app once.', { status: 503, headers: { 'Content-Type': 'text/plain' } });
+      // Some static hosts redirect index.html to /. Reconstruct the response so
+      // a redirected cached response is valid for a navigation with redirect=manual.
+      return cached ? new Response(cached.body, { status: cached.status, statusText: cached.statusText, headers: cached.headers }) : new Response('Boarding is not saved offline yet. Reconnect and open the app once.', { status: 503, headers: { 'Content-Type': 'text/plain' } });
     })());
     return;
   }
