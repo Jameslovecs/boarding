@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "Boarding — Travel Translator",
+  "short_name": "Boarding",
+  "description": "Your words, wherever you go. A travel translator and offline phrasebook.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8f9fc",
+  "theme_color": "#6552d9",
+  "lang": "en",
+  "categories": ["travel", "utilities"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Phrasebook", "url": "/#phrases" },
+    { "name": "My travel kit", "url": "/#kit" }
+  ]
+}
