@@ -46,6 +46,7 @@ test('travel cards create, edit, persist, and delete', async ({ page }) => {
   await expect(page.locator('.travel-card')).toHaveCount(0);
 });
 test('reload works offline and new unsupported text fails clearly', async ({ page, context }) => {
+  await page.addInitScript(() => { Object.defineProperty(window, 'Translator', { value: undefined, configurable: true }); });
   await page.goto('/');
   await expect(page.getByText('70 travel phrases ready', { exact: true })).toBeVisible({ timeout: 25000 });
   await context.setOffline(true);
@@ -111,6 +112,7 @@ test('travel kit export and import preserve exact text', async ({ page }) => {
   await expect(page.locator('.travel-card')).toHaveCount(1);
 });
 test('offline only blocks new online text and speech input', async ({ page }) => {
+  await page.addInitScript(() => { Object.defineProperty(window, 'Translator', { value: undefined, configurable: true }); });
   await page.goto('/#offline');
   await page.getByRole('switch', { name: 'Offline only', exact: true }).click();
   await nav(page, 'Translate').click();

@@ -22,7 +22,14 @@ export type SpeechRecognitionLike = {
 const nativeInstances = new Map<string, NativeTranslator>();
 export async function nativeAvailability(from: Lang, to: Lang): Promise<string> {
   if (!window.Translator) return 'unsupported';
-  try { return await window.Translator.availability({ sourceLanguage: from, targetLanguage: to }); } catch { return 'unavailable'; }
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      window.Translator.availability({ sourceLanguage: from, targetLanguage: to }),
+      new Promise<string>(resolve => { timer = setTimeout(() => resolve('unavailable'), 2000); }),
+    ]);
+  } catch { return 'unavailable'; }
+  finally { clearTimeout(timer); }
 }
 export async function prepareNative(from: Lang, to: Lang, onProgress?: (n: number) => void) {
   if (!window.Translator) throw new Error('On-device browser translation is not supported here. Try desktop Chrome, or use the universal pack.');

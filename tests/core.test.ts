@@ -1,7 +1,7 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { PHRASES, LANG_CODES, findPhrase, normalizeText } from '../src/data/phrases';
 import { parseImport, exportKit, safeTranslations, type Translation } from '../src/lib/storage';
-import { splitForApi, translateOnline, translate } from '../src/lib/translation';
+import { splitForApi, translateOnline, translate, nativeAvailability } from '../src/lib/translation';
 const memory = new Map<string, string>();
 vi.stubGlobal('localStorage', { getItem: (k: string) => memory.get(k) ?? null, setItem: (k: string, v: string) => memory.set(k, v) });
 vi.stubGlobal('window', {});
@@ -77,4 +77,13 @@ describe('Import and storage hardening', () => {
     expect(safeTranslations([{ id: 'x', source: 'Hi', target: '你好', from: 'en', to: 'zh', at: 1 }])).toEqual([]);
     expect(parseImport(JSON.stringify({ app: 'boarding', version: 1, saved: [], cards: [{ id: 'x', kind: 'Hotel', title: 'x'.repeat(81), details: 'address' }] })).cards).toEqual([]);
   });
+});
+
+it('times out a browser capability probe that never settles', async () => {
+  vi.useFakeTimers();
+  vi.stubGlobal('window', { Translator: { availability: () => new Promise(() => {}) } });
+  const probe = nativeAvailability('en', 'ja');
+  await vi.advanceTimersByTimeAsync(2001);
+  expect(await probe).toBe('unavailable');
+  vi.useRealTimers();
 });
