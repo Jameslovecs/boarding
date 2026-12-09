@@ -6,6 +6,7 @@ const test = base.extend({
     await context.close();
   },
 });
+test.skip(process.env.BOARDING_MODEL_QA !== '1', 'Explicit large-model QA only');
 // Opt-in integration check: downloads ~650 MB. Never run in the normal suite.
 test('universal model survives an offline reload and translates new text', async ({ page, context }) => {
   test.skip(process.env.BOARDING_MODEL_QA !== '1' || test.info().project.name !== 'desktop', 'Explicit large-model QA only');

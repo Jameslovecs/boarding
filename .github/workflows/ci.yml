@@ -20,6 +20,7 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium webkit
       - name: Use bundled Chromium in CI
-        run: sed -i "s/channel: 'chrome', //" playwright.config.ts
+        run: |
+          sed -i "s/channel: 'chrome', //" playwright.config.ts
       - run: npm run test:e2e
       - run: npm audit --audit-level=high
